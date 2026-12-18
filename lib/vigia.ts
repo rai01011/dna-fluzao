@@ -1,0 +1,5 @@
+// Script pequeno e antigo (ES5) que roda antes do site: se der erro no celular do cliente,
+// ou se a página não carregar em 12 segundos (celular velho, navegador de app), avisa o /api/diagnostico.
+export function scriptVigia(pagina: string): string {
+  return `(function(){try{var p=${JSON.stringify(pagina)}+location.pathname.replace(/\\/(cert_[a-z0-9]+)/,'/…');var n=0;function e(t,m){if(n>4)return;n++;try{var b=JSON.stringify({pagina:p,tipo:t,mensagem:String(m).slice(0,400)});if(navigator.sendBeacon){navigator.sendBeacon('/api/diagnostico',b)}else{var x=new XMLHttpRequest();x.open('POST','/api/diagnostico',true);x.send(b)}}catch(_){}}window.__avisarErro=e;window.addEventListener('error',function(v){e('erro',(v.message||'erro')+' @'+(v.filename||'').split('/').pop()+':'+(v.lineno||''))});window.addEventListener('unhandledrejection',function(v){e('promessa',v.reason&&(v.reason.message||v.reason))});setTimeout(function(){if(!window.__siteCarregou)e('nao_carregou','A página não carregou em 12s')},12000)}catch(_){}})();`
+}
