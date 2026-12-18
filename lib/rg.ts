@@ -139,7 +139,7 @@ export async function gerarPdfRg(frente: Buffer, verso: Buffer): Promise<Buffer>
   const yFrente = A4.a - 60 * mm - cartao.a
   const yVerso = yFrente - 18 * mm - cartao.a
 
-  pagina.drawText('RG TRICOLOR', { x: x, y: A4.a - 28 * mm, size: 16, font: fonteTexto, color: rgb(0.05, 0.05, 0.05) })
+  pagina.drawText('RG FLUZÃO', { x: x, y: A4.a - 28 * mm, size: 16, font: fonteTexto, color: rgb(0.05, 0.05, 0.05) })
   const instrucoes = [
     'Imprima em tamanho real (100%, sem "ajustar à página").',
     'Recorte a frente e o verso nas marcas, cole um no outro e plastifique.',
