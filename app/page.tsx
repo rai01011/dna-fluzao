@@ -418,7 +418,7 @@ export default function Quiz() {
             <section className={`${classeEntrada} entrada`} key="e1">
               <p className="stg sobretitulo" style={atraso(0)}>EDIÇÃO COMEMORATIVA 2026</p>
               <h1 className="stg logo" style={atraso(1)} ref={titulo} tabIndex={-1}>
-                DNA<span>TRICOLOR</span>
+                DNA<span>FLUZÃO</span>
               </h1>
               <p className="stg frase-forte" style={atraso(2)}>
                 O Fluminense não é só meu time.<br />É parte de quem eu sou.
