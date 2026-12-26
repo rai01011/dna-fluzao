@@ -1,7 +1,7 @@
 'use client'
 
 // Carregamento entre a escolha do modelo e a oferta final.
-// Com o sorteio liberado (lib/config.ts): 10 s com o banner do Natal Tricolor inteiro.
+// Com o sorteio liberado (lib/config.ts): 10 s com o banner do Ano Novo Fluzão inteiro.
 // Sem o sorteio liberado: 3 s só com o selo (o banner divulga o sorteio, então só
 // aparece quando ele tiver autorização e regulamento).
 import { useEffect, useRef, useState } from 'react'
@@ -45,7 +45,7 @@ export default function CarregandoNatal({ comSorteio, reduzido, onFim }: Props) 
   }, [duracao])
 
   const mensagens = comSorteio
-    ? ['Personalizando seu certificado...', 'Registrando seu DNA Fluzão...', 'Preparando sua surpresa de Natal...', 'Finalizando seu certificado...']
+    ? ['Personalizando seu certificado...', 'Registrando seu DNA Fluzão...', 'Preparando sua surpresa de Ano Novo...', 'Finalizando seu certificado...']
     : ['Personalizando seu certificado...', 'Registrando seu DNA Fluzão...', 'Finalizando seu certificado...']
   const indice = Math.min(mensagens.length - 1, Math.floor((pct / 100) * mensagens.length))
 
@@ -69,10 +69,10 @@ export default function CarregandoNatal({ comSorteio, reduzido, onFim }: Props) 
         {comSorteio ? (
           <img
             className="natal-banner"
-            src="/images/natal-banner.webp"
-            alt="Sorteio Natal Tricolor: participe e concorra a uma camisa oficial do Fluminense mais o Kit Tricolor com caneca, garrafa e chaveiro"
-            width={800}
-            height={999}
+            src="/images/ano-novo-banner.webp"
+            alt="Sorteio de Ano Novo Fluzão: participe e concorra a uma camisa oficial do Fluminense mais o Kit Tricolor com caneca, garrafa e chaveiro"
+            width={900}
+            height={1104}
           />
         ) : (
           <div className="natal-selo"><SeloDna tamanho={150} /></div>

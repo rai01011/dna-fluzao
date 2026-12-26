@@ -60,10 +60,10 @@ export const CONFIG = {
     texto: 'Promoção de Fim de Ano: estamos liberando {desconto}% de desconto nesta edição especial do Time de Guerreiros!',
   },
 
-  // ── Sorteio Natal Tricolor ──────────────────────────────
+  // ── Sorteio de Ano Novo Fluzão ──────────────────────────────
   // ativo = mostra o banner de 10 s no carregamento e a seção dos prêmios na oferta.
   // Número da autorização e link do regulamento aparecem na oferta se preenchidos.
-  // Imagens: public/images/natal-banner.webp, premio-camisa.webp e premio-kit.webp
+  // Imagens: public/images/ano-novo-banner.webp, premio-camisa.webp e premio-kit.webp
     sorteio: {
     ativo: true,
     certificadoAutorizacao: '', // ex.: 'Certificado de Autorização SPA/MF nº 00.000000/0000'

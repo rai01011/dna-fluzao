@@ -691,11 +691,11 @@ export default function Quiz() {
                   <li>Certificado personalizado com seu nome.</li>
                   <li>Arquivo digital em alta qualidade, pronto para imprimir e emoldurar.</li>
                   <li>Numeração comemorativa individual.</li>
-                  {comSorteio && <li>Participação no Sorteio Natal Tricolor, conforme regulamento.</li>}
+                  {comSorteio && <li>Participação no Sorteio de Ano Novo Fluzão, conforme regulamento.</li>}
                 </ul>
               </div>
 
-              {/* 6. Natal Tricolor (só com autorização e regulamento) */}
+              {/* 6. Ano Novo Fluzão (só com autorização e regulamento) */}
               {comSorteio && (
                 <div className="of-natal">
                   <p className="of-natal-titulo">🎁 Você também poderá concorrer a:</p>
@@ -724,7 +724,7 @@ export default function Quiz() {
 
               {/* 7. Entrega */}
               <p className="of-entrega">
-                📩 Receba seu certificado personalizado{comSorteio ? ' e todas as informações do Sorteio Natal Tricolor' : ''} diretamente no seu e-mail.
+                📩 Receba seu certificado personalizado{comSorteio ? ' e todas as informações do Sorteio de Ano Novo Fluzão' : ''} diretamente no seu e-mail.
               </p>
 
               {/* 8. Botão principal */}

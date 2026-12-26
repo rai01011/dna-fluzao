@@ -107,9 +107,9 @@ Compare em `/api/metricas` a **compra por visita** de A e B (não só cliques). 
 
 Se a pessoa recarregar a página ou voltar do checkout, o quiz retoma de onde parou (mesma aba, `sessionStorage`).
 
-## Oferta final, promoção e Sorteio Natal Tricolor (lib/config.ts)
+## Oferta final, promoção e Sorteio de Ano Novo Fluzão (lib/config.ts)
 
 - **Preço:** `preco` / `precoValor` (hoje R$ 12,90). Tem que ser igual ao da oferta na Absolen.
 - **Promoção "De R$ X por R$ 12,90" + selo de % OFF + contador:** só aparece se `promocao.precoDe` for um preço de referência verdadeiro e `promocao.fimEm` tiver a data real de fim (termina 23:59:59 de Brasília, igual para todos, não reinicia ao atualizar e some sozinha à meia-noite). Não renove a data todo dia.
 - **Sorteio:** `sorteio.ativo = true` mostra o banner de 10 s e a seção de prêmios. Preencha `certificadoAutorizacao` e `regulamentoUrl` para aparecerem na oferta.
-- Imagens: `public/images/natal-banner.jpg`, `premio-camisa.jpg`, `premio-kit.jpg`.
+- Imagens: `public/images/ano-novo-banner.webp`, `premio-camisa.jpg`, `premio-kit.jpg`.
