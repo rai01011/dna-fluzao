@@ -25,6 +25,9 @@ export const CONFIG = {
   // UTMify: ID do pixel da UTMify. Vazio = desligado.
   utmifyPixelId: '',
 
+  // Deu ROI: código de rastreio do Dashboard. Vazio = desligado.
+  deuroiCodigo: 'px534kamu2583bu9qd3hr4dz' as string,
+
   // Número de edição: BA-2026-000001
   prefixoEdicao: 'FLU',
   digitosEdicao: 6,

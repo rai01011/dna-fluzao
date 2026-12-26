@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import Script from 'next/script'
 import Rastreamento from '@/components/Rastreamento'
+import DeuRoi from '@/components/DeuRoi'
 import './globals.css'
 
 const titulo = localFont({
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Rastreamento />
+        <DeuRoi />
         {/* Pixel UTMify (exatamente como enviado) */}
         {UTMIFY_PIXEL && <Script id="utmify-pixel-original" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: UTMIFY_PIXEL }} />}
         {/* Captura de UTMs UTMify (exatamente como enviado) */}
