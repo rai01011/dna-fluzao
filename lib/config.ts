@@ -8,8 +8,8 @@
 export const CONFIG = {
   nomeOferta: 'DNA Fluzão',
   // Preço que a pessoa paga hoje (tem que ser igual ao da oferta na Absolen)
-  preco: 'R$ 12,90',
-  precoValor: 12.9,
+  preco: 'R$ 14,90',
+  precoValor: 14.9,
 
   // Link do checkout da Absolen (cole aqui quando criar o produto).
   // O site adiciona sozinho no final: ?src=<código do lead> + as UTMs do anúncio.
