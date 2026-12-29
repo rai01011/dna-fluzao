@@ -4,7 +4,7 @@
 // Toda tentativa fica registrada (o que foi digitado e por que não entrou) no painel /admin.
 import { NextRequest, NextResponse } from 'next/server'
 import * as banco from '@/lib/banco'
-import { acharPorNomeECpf, enviarEmailEntrega, lerEntrega, nomeChave, type Entrega } from '@/lib/entrega'
+import { acharPorNomeECpf, comExtrasDaConta, enviarEmailEntrega, lerEntrega, nomeChave, type Entrega } from '@/lib/entrega'
 import { emailsParecidos, registrarTentativa, resumoAparelho, type Tentativa } from '@/lib/diagnostico'
 
 export const runtime = 'nodejs'
@@ -13,7 +13,7 @@ export const maxDuration = 60
 async function comprasDoEmail(email: string): Promise<Entrega[]> {
   const tokens = await banco.lerConjunto(`email:${email}`)
   const lista: Entrega[] = []
-  for (const t of tokens.slice(0, 10)) {
+  for (const t of tokens.slice(0, 40)) {
     const e = await lerEntrega(t)
     if (e) lista.push(e)
   }
@@ -49,7 +49,8 @@ export async function POST(req: NextRequest) {
         : { codigo: 'cpf_nao_encontrado', erro: 'Não achamos compra com esse nome e CPF.' }, { status: 404 })
     }
     await anotarCpf('ok', 'entrou por nome + CPF')
-    return NextResponse.json({ links: ativas.slice(0, 5).map((e) => `/certificado/${e.token}`) })
+    const minhas = (await comExtrasDaConta(ativas)).slice(0, 40)
+    return NextResponse.json({ links: minhas.map((e) => `/certificado/${e.token}`), nomes: minhas.map((e) => e.nome) })
   }
   const digitado = String(corpo?.email || '')
   let email = digitado.toLowerCase().replace(/\s/g, '')
@@ -150,5 +151,6 @@ export async function POST(req: NextRequest) {
 
   await banco.apagar(chaveEmail) // entrou certo: zera os erros desse e-mail
   await anotar(corrigido ? 'email_corrigido' : 'ok', corrigido ? `entrou como ${corrigido}` : undefined)
-  return NextResponse.json({ links: certas.map((e) => `/certificado/${e.token}`) })
+  const minhas = (await comExtrasDaConta(certas)).slice(0, 40)
+  return NextResponse.json({ links: minhas.map((e) => `/certificado/${e.token}`), nomes: minhas.map((e) => e.nome) })
 }

@@ -7,6 +7,7 @@ import { CONFIG } from '@/lib/config'
 import { useParams } from 'next/navigation'
 import { MODELOS } from '@/lib/modelos'
 import { urlPrevia } from '@/lib/rastreio'
+import MaisUm from '@/components/MaisUm'
 import MontarRg, { InfoRg } from '@/components/MontarRg'
 
 type Info = {
@@ -113,7 +114,7 @@ export default function PaginaCertificado() {
         <p className="texto">
           {primeiraVez
             ? 'Confira o nome e escolha o modelo. Seu certificado fica pronto na hora.'
-            : `Você ainda pode corrigir ${info.correcoesRestantes} vez(es). O número de edição continua o mesmo.`}
+            : `Você ainda pode corrigir ${info.correcoesRestantes} vez(es)${CONFIG.maisUm.ativo ? ', só para erro de digitação' : ''}. O número de edição continua o mesmo.`}
         </p>
         {primeiraVez && (info.rg || info.colecao) && (
           <p className="texto" style={{ fontSize: 14, opacity: 0.9 }}>
@@ -166,6 +167,7 @@ export default function PaginaCertificado() {
           <button className="link" onClick={() => setEditando(true)}>O nome saiu errado? Corrigir</button>
         )}
         {info.rg && <MontarRg token={token} rg={info.rg} onSalvo={carregar} />}
+      <MaisUm token={token} />
         <p className="grito" style={{ marginTop: 22 }}>Vamos, Flu! 💚❤️</p>
       </main>
     )
@@ -187,6 +189,7 @@ export default function PaginaCertificado() {
         <button className="link" onClick={() => setEditando(true)}>O nome saiu errado? Corrigir</button>
       )}
       {info.rg && <MontarRg token={token} rg={info.rg} onSalvo={carregar} />}
+      <MaisUm token={token} />
       <p className="grito" style={{ marginTop: 22 }}>Vamos, Flu! 💚❤️</p>
     </main>
   )

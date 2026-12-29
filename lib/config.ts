@@ -45,6 +45,17 @@ export const CONFIG = {
   // Quantas vezes o cliente pode corrigir o nome depois de pronto
   correcoesPermitidas: 2,
 
+  // ── Mais um certificado (área do cliente) ──────────────────
+  // Quem já comprou faz outro certificado com desconto. O preço tem que ser igual ao da oferta
+  // na Wiapy (o link fica em app/api/entrega/[token]/mais-um/route.ts).
+  // ativo: false = só aparece com ?teste=1 no endereço do certificado.
+  // Ligado, a correção de nome passa a valer só para erro de digitação (não troca de pessoa).
+  maisUm: {
+    ativo: false as boolean,
+    preco: 'R$ 10,90',
+    torcedor: 'tricolor',
+  },
+
   // ── Promoção comemorativa ──────────────────────────────────
   // Só aparece "De R$ X por R$ 12,90", o selo de % OFF e o contador se:
   //  1) precoDe for um preço de referência VERDADEIRO (já praticado de fato);

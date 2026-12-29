@@ -24,6 +24,7 @@ export default function MeuCertificado() {
   const [email, setEmail] = useState('')
   const [digitos, setDigitos] = useState('')
   const [links, setLinks] = useState<string[]>([])
+  const [nomes, setNomes] = useState<string[]>([])
   const [enviando, setEnviando] = useState(false)
   const [falhas, setFalhas] = useState(0)
   const [quadro, setQuadro] = useState<Quadro | null>(null)
@@ -97,6 +98,7 @@ export default function MeuCertificado() {
           window.location.href = j.links[0]
           return
         }
+        setNomes(j.nomes || [])
         setLinks(j.links)
         return
       }
@@ -160,6 +162,7 @@ export default function MeuCertificado() {
       if (r.ok && j.links?.length) {
         try { localStorage.removeItem(CHAVE_FALHAS) } catch {}
         if (j.links.length === 1) { window.location.href = j.links[0]; return }
+        setNomes(j.nomes || [])
         setLinks(j.links)
         return
       }
@@ -286,7 +289,7 @@ export default function MeuCertificado() {
       {links.length > 1 && (
         <div className="botoes" style={{ marginTop: 18 }}>
           {links.map((l, i) => (
-            <a key={l} className="botao secundario" href={l}>CERTIFICADO {i + 1}</a>
+            <a key={l} className="botao secundario" href={l}>{nomes[i] ? `${i + 1}. ${nomes[i]}` : `CERTIFICADO ${i + 1}`}</a>
           ))}
         </div>
       )}

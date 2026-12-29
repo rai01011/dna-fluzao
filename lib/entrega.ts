@@ -20,6 +20,7 @@ export type Lead = {
   respostas: string[]
   sessao?: string // código aleatório da sessão (métricas do funil)
   variante?: string // variante do experimento comercial
+  maisUmDe?: string // "mais um certificado": token do certificado de quem já era cliente
   criadoEm: string
 }
 
@@ -43,6 +44,7 @@ export type Entrega = {
   rgLema?: string // lema escolhido no formulário do RG
   rgFoto?: boolean // a foto fica guardada à parte em rgfoto:<token>
   rgEdicoes?: number
+  raiz?: string // "mais um certificado": token do primeiro certificado do cliente
   correcoes: number
   emailEnviadoEm?: string
   criadoEm: string
@@ -97,6 +99,7 @@ export function nomesBatem(a: string, b: string): boolean {
 async function usoDoLead(lead: Lead | null, nomeComprador?: string): Promise<'pronto' | 'sugestao' | 'ignorar'> {
   if (!lead) return 'ignorar'
   if (await banco.ler<string>(`lead:${lead.id}:entrega`)) return 'ignorar'
+  if (lead.maisUmDe) return 'pronto' // o cliente digitou o nome da outra pessoa de propósito
   if (nomeComprador && palavras(nomeComprador).length && !nomesBatem(nomeComprador, lead.nome)) return 'sugestao'
   return 'pronto'
 }
@@ -146,10 +149,12 @@ export async function criarEntregaDaVenda(v: {
     lema: lead && LEMAS_RG.includes(lead.respostas?.[2]) ? lead.respostas[2] : undefined,
     rg: !!v.rg,
     rgRegistro: v.rg ? await novoRegistroRg() : undefined,
+    raiz: lead?.maisUmDe || undefined,
     correcoes: 0,
     criadoEm: new Date().toISOString(),
   }
   await salvarEntrega(entrega)
+  if (entrega.raiz) await banco.adicionarNoConjunto(`filhos:${entrega.raiz}`, token)
   if (entrega.email) await banco.adicionarNoConjunto(`email:${entrega.email}`, token)
   if (lead) await banco.gravar(`lead:${lead.id}:entrega`, token, TRINTA_DIAS)
   return { entrega, nova: true }
@@ -272,6 +277,40 @@ export async function revogarVenda(vendaId: string): Promise<boolean> {
   return true
 }
 
+// Junta os certificados extras ("mais um certificado") de quem entrou na área do cliente,
+// mesmo que tenham sido pagos com outro CPF ou e-mail.
+export async function comExtrasDaConta(lista: Entrega[]): Promise<Entrega[]> {
+  const todas = new Map(lista.map((e) => [e.token, e]))
+  for (const e of lista) {
+    for (const t of (await banco.lerConjunto(`filhos:${e.token}`)).slice(0, 30)) {
+      if (todas.has(t)) continue
+      const filho = await lerEntrega(t)
+      if (filho && filho.status !== 'revogado') todas.set(t, filho)
+    }
+  }
+  return [...todas.values()].sort((a, b) => a.criadoEm.localeCompare(b.criadoEm))
+}
+
+// Correção de nome: aceita erro de digitação e sobrenome a mais ou a menos,
+// mas não a troca para outra pessoa (pra isso existe o "mais um certificado").
+function parecidas(a: string, b: string): boolean {
+  if (Array.from(a).sort().join('') === Array.from(b).sort().join('')) return true // letras trocadas de lugar
+  let linha = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    const nova = [i]
+    for (let j = 1; j <= b.length; j++) nova[j] = Math.min(linha[j] + 1, nova[j - 1] + 1, linha[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    linha = nova
+  }
+  return linha[b.length] <= Math.max(1, Math.floor(Math.max(a.length, b.length) / 3))
+}
+export function mesmaPessoa(antigo: string, novo: string): boolean {
+  const separar = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(Boolean)
+  const a = separar(antigo)
+  const b = separar(novo)
+  if (!a.length || !b.length || a.join('') === b.join('')) return true
+  return b.some((p) => parecidas(a[0], p)) || a.some((p) => parecidas(b[0], p))
+}
+
 // Cliente confirma (ou corrige) o nome e o modelo na página do certificado.
 export async function confirmarDados(
   token: string, nome: string, modelo: string
@@ -285,6 +324,9 @@ export async function confirmarDados(
   if (e.status === 'pronto') {
     if (e.correcoes >= CONFIG.correcoesPermitidas) {
       return { ok: false, erro: `Você já usou as ${CONFIG.correcoesPermitidas} correções. Fale com o suporte: ${CONFIG.emailSuporte}` }
+    }
+    if (CONFIG.maisUm.ativo && !mesmaPessoa(e.nome, n)) {
+      return { ok: false, erro: `A correção é só para erro de digitação. Para colocar o nome de outra pessoa, volte e toque em "Fazer mais um certificado", por ${CONFIG.maisUm.preco}. Se foi engano, escreva para ${CONFIG.emailSuporte}` }
     }
     e.correcoes += 1
   }
