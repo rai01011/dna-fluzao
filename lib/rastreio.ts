@@ -104,17 +104,6 @@ export function guardarUtms() {
   } catch {}
 }
 
-// A Deu ROI carimba a origem da venda no link (o checkout abre por código, não por <a>).
-// Se o script não carregou ou mexeu no código do lead, segue o link original.
-function carimboDeuRoi(link: string, leadId: string): string {
-  try {
-    const dr = (window as unknown as { drutm?: { stamp?: (u: string) => string } }).drutm
-    const novo = dr?.stamp?.(link)
-    if (novo && new URL(novo).searchParams.get(CONFIG.parametroLead) === leadId) return novo
-  } catch {}
-  return link
-}
-
 export function linkDoCheckout(leadId: string): string {
   if (!CONFIG.checkoutUrl) return ''
   const url = new URL(CONFIG.checkoutUrl)
@@ -124,7 +113,7 @@ export function linkDoCheckout(leadId: string): string {
   } catch {}
   // o código do lead é o que amarra a venda ao certificado
   url.searchParams.set(CONFIG.parametroLead, leadId)
-  return carimboDeuRoi(url.toString(), leadId)
+  return url.toString()
 }
 
 export function urlPrevia(modelo: string, nome: string, moldura = false) {
